@@ -1,0 +1,38 @@
+import time
+import numpy as np
+from TTS.api import TTS
+
+MODEL_NAME = "tts_models/en/ljspeech/tacotron2-DDC"
+TEST_SENTENCE = "This is a performance benchmark for Coqui text to speech engine."
+
+N_RUNS = 20  # Increase for better statistical stability
+
+print("----------------------------------")
+print(f"TTS Benchmark ({MODEL_NAME})")
+print("----------------------------------")
+
+tts = TTS(MODEL_NAME)
+
+latencies = []
+
+for i in range(N_RUNS):
+    start = time.perf_counter()
+
+    _ = tts.tts(TEST_SENTENCE)   # ONLY measure synthesis
+
+    end = time.perf_counter()
+    latency = end - start
+    latencies.append(latency)
+
+    print(f"Run {i+1:02d}: {latency:.3f} sec")
+
+latencies = np.array(latencies)
+
+print("\n----------------------------------")
+print("Results")
+print("----------------------------------")
+print(f"Mean : {latencies.mean():.3f} sec")
+print(f"Min  : {latencies.min():.3f} sec")
+print(f"Max  : {latencies.max():.3f} sec")
+print(f"P50  : {np.percentile(latencies, 50):.3f} sec")
+print(f"P95  : {np.percentile(latencies, 95):.3f} sec")

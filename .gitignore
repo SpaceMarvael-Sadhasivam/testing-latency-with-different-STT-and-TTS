@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+venv/
+.env
+*.pt
+*.pth
+models/
+
+models/
+*.model
+*.pt
+*.pth
+# Models (NEVER commit)
+models/
+*.mdl
+*.fst
+*.pt
+*.pth
+*.onnx
